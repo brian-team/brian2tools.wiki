@@ -13,10 +13,10 @@ A typical dataset is a set of voltage-clamp recordings of pharmacologically isol
 Here is an example of a model:
 
     eqs=Equations('''
-    I = -g*n**8*(EK-v(t,i)) : amp
+    I = -g*n**8*(EK-v) : amp
     dn/dt = alphan*(1-n) - betan*n : 1
-    alphan = a*(v(t,i)-vn)/(exp(d*(v(t,i)-vn))-1) : 1/second
-    betan = b*exp(c*v(t,i)) : 1/second
+    alphan = a*(v-vn)/(exp(d*(v-vn))-1) : 1/second
+    betan = b*exp(c*v) : 1/second
 
     a : 1/volt/second (constant, shared)
     b : 1/second (constant, shared)
@@ -26,8 +26,7 @@ Here is an example of a model:
     vn : volt (constant, shared)
     ''')
 
-Here EK is an external, fixed variable. The input command is `v(t,i)` and would correspond to a
-`TimedArray`. Another `TimedArray` would store the measured current.
+Here EK is an external, fixed variable. The input command is `v`.
 
 ## Initialization
 
