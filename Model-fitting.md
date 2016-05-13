@@ -13,17 +13,16 @@ Here is an example of a model:
     eqs=Equations('''
     I = -g*n**8*(EK-v(t,i)) : amp
     dn/dt = alphan*(1-n) - betan*n : 1
-alphan = a*(v(t,i)-vn)/(exp(d*(v(t,i)-vn))-1) : 1/second
-betan = b*exp(c*v(t,i)) : 1/second
+    alphan = a*(v(t,i)-vn)/(exp(d*(v(t,i)-vn))-1) : 1/second
+    betan = b*exp(c*v(t,i)) : 1/second
 
-a : 1/volt/second (constant, shared)
-b : 1/second (constant, shared)
-c : 1/volt (constant, shared)
-d : 1/volt (constant, shared)
-g : siemens (constant, shared)
-vn : volt (constant, shared)
-''')
-
+    a : 1/volt/second (constant, shared)
+    b : 1/second (constant, shared)
+    c : 1/volt (constant, shared)
+    d : 1/volt (constant, shared)
+    g : siemens (constant, shared)
+    vn : volt (constant, shared)
+    ''')
 
 selection
 noise filtering
