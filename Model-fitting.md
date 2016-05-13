@@ -36,13 +36,20 @@ An important issue is initialization. There are two ways to deal with this:
 2. Initial values are calculated before running the model, as the steady-state value for a given value of the input.
 For example in the case above, we would use the first value `v(0*ms,i)` and calculate the steady-state value of `I`. This can be done in several ways: running the model for a long time (in fact for this specific case, a single very large time step with exponential Euler would work), using a symbolic equation solver, or using a nonlinear root solver.
 
+Obviously the first idea is simpler.
+
 ## Pre-processing
 
-We might want to.
-noise filtering
-criterion: division
-curve fitting
+Traces are often quite noisy. We could ignore this, or we might want to provide ways to reduce noise. The spectrum of the noise could be analyzed on the initial part of the recordings, and used to filter the traces.
 
-Issues: run standalone
+It would be nice to be able to use a relative criterion, for example `((I-Imeasured)/I_measured)**2`, but this won't be feasible if the traces are too noisy. Apart from filtering the traces, we could also preprocess traces by curve fitting, e.g. fitting splines to each individual trace.
 
 ## Optimization algorithms
+
+### Non-gradient population-based algorithms
+
+### Gradient algorithms
+
+## Technical issues
+
+* Ideally we would want to use the standalone mode, but a major limitation currently is that it is not trivial to run a model several times with different parameter values. This needs to be solved.
