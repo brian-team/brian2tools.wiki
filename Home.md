@@ -2,4 +2,5 @@ This wiki is used for in-progress documentation and discussions. It should use r
 
 New modules and features
 ------------------------
-* Model fitting
+* `Model fitting <https://github.com/brian-team/brian2tools/wiki/Model-fitting>`_
+
