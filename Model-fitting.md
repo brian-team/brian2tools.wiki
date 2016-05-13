@@ -48,8 +48,13 @@ It would be nice to be able to use a relative criterion, for example `((I-Imeasu
 
 ### Non-gradient population-based algorithms
 
+The simplest way would be to use algorithms that are not based on gradients.
+Preliminary work shows that Scipy's `differential_evolution` gives ok results.
+However,
+
 ### Gradient algorithms
 
 ## Technical issues
 
 * Ideally we would want to use the standalone mode, but a major limitation currently is that it is not trivial to run a model several times with different parameter values. This needs to be solved.
+* Criterion calculation could be done with an equation `dE/dt = criterion` but unfortunately this forbids the use of exponential Euler integration. For bad reason, because it is still linear in E. A trick is to add `- epsilon*E`, but this is not very clean. It is a general issue that this type of equation should be considered linear by Brian.
