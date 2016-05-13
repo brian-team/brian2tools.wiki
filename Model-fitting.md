@@ -61,11 +61,6 @@ Gradient algorithms might be adapted for this kind of problem, and they are gene
 But in this case we need to automatically calculate gradients. This is actually possible using sympy,
 although not trivial. Then we can directly plug into Scipy's optimization algorithms with constraints.
 
-## Technical issues
-
-* Ideally we would want to use the standalone mode, but a major limitation currently is that it is not trivial (possible?) to run a model several times with different parameter values. This needs to be solved.
-* Criterion calculation could be done with an equation `dE/dt = criterion` but unfortunately this forbids the use of exponential Euler integration. For bad reason, because it is still linear in E. A trick is to add `- epsilon*E`, but this is not very clean. It is a general issue that this type of equation should be considered linear by Brian.
-
 ## General procedure
 
 1. First, the user passes the equations object, the input and output traces and variable names. The criterion is inserted in the equations (maybe with special name `E` or `criterion`). Bounds for the parameters are also passed.
@@ -75,3 +70,8 @@ although not trivial. Then we can directly plug into Scipy's optimization algori
 5. The criterion is calculated either by integration using an equation, or using a network operation (just summing).
 6. An evaluation function is created that initializes the model, runs it, retrieves the criterion value.
 7. We call an optimization algorithm, or a modified distributed evolution algorithm for vectorized computation.
+
+## Technical issues
+
+* Ideally we would want to use the standalone mode, but a major limitation currently is that it is not trivial (possible?) to run a model several times with different parameter values. This needs to be solved.
+* Criterion calculation could be done with an equation `dE/dt = criterion` but unfortunately this forbids the use of exponential Euler integration. For bad reason, because it is still linear in E. A trick is to add `- epsilon*E`, but this is not very clean. It is a general issue that this type of equation should be considered linear by Brian.
