@@ -34,7 +34,7 @@ An important issue is initialization. There are two ways to deal with this:
 
 1. Initial values are fixed (e.g. to 0). The fitting criterion applies only after a certain duration.
 2. Initial values are calculated before running the model, as the steady-state value for a given value of the input.
-For example in the case.
+For example in the case above, we would use the first value `v(0*ms,i)` and calculate the steady-state value of `I`. This can be done in several ways: running the model for a long time (in fact for this specific case, a single very large time step with exponential Euler would work), using a symbolic equation solver, or using a nonlinear root solver.
 
 ## Pre-processing
 
@@ -42,3 +42,7 @@ We might want to.
 noise filtering
 criterion: division
 curve fitting
+
+Issues: run standalone
+
+## Optimization algorithms
