@@ -83,4 +83,9 @@ although not trivial. Then we can directly plug into Scipy's optimization algori
 * [Neurotune](http://optimal-neuron.readthedocs.io/en/latest/)
 * [Neurofitter](http://neurofitter.sourceforge.net/index.html?section=Documentation&subsection=Usage)
 * [HJCFIT](http://www.ucl.ac.uk/Pharmacology/dc-bits/dcwinprogs.html)
+* [BluePyOpt](https://github.com/BlueBrain/BluePyOpt)
 
+and related efforts:
+
+* [Channelpedia](http://channelpedia.epfl.ch/ionchannels/189)
+* [Ion Channel Genealogy](https://icg.neurotheory.ox.ac.uk/)
