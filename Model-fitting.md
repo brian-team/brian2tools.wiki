@@ -7,6 +7,7 @@ A typical dataset is a set of voltage-clamp recordings of pharmacologically isol
 * A set of voltage and corresponding current traces.
 * A criterion, defined by: a distance function between currents (which would allow quadratic or Lp criteria, for example), and possibly weights for the different traces (alternatively, a weight function of voltage, but this is less general).
 * A model, defined as an Equations object with parameters.
+* A target variable to fit (e.g. current I).
 
 Here is an example of a model:
 
@@ -24,6 +25,18 @@ Here is an example of a model:
     vn : volt (constant, shared)
     ''')
 
-selection
+Here EK is an external, fixed variable. The input command is `v(t,i)`.
+
+## Initialization
+
+An important issue is initialization. There are two ways to deal with this:
+
+1. Initial values are fixed (e.g. to 0). The fitting criterion applies only after a certain duration.
+2. Initial values are calculated before running the model.
+
+## Pre-processing
+
+We might want to.
 noise filtering
-initialization
+criterion: division
+curve fitting
