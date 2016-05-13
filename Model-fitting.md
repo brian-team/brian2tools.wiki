@@ -2,3 +2,29 @@ There was a [model fitting toolbox in Brian 1](http://brian.readthedocs.io/en/1.
 
 ## Typical use scenarios
 
+A typical dataset is a set of voltage-clamp recordings of pharmacologically isolated currents, for example Na currents. The command (input) is typically a sequence of voltage steps, and the recordings are currents. Sometimes the command can be an action potential waveform. Typically we have a parametric model of the current that we want to fit to the data. Everyone uses least-square fitting, either on the current or on the conductance. But we might well want to use other criteria, and in particular we might want to put more weight on some part of the data than on others. For example if we are interested in spike initiation, then we might want to put more weight on low-voltage data. So generally we have:
+
+* A set of voltage and corresponding current traces.
+* A criterion, defined by: a distance function between currents (which would allow quadratic or Lp criteria, for example), and possibly weights for the different traces (alternatively, a weight function of voltage, but this is less general).
+* A model, defined as an Equations object with parameters.
+
+Here is an example of a model:
+
+`eqs=Equations('''
+I = -g*n**8*(EK-v(t,i)) : amp
+dn/dt = alphan*(1-n) - betan*n : 1
+alphan = a*(v(t,i)-vn)/(exp(d*(v(t,i)-vn))-1) : 1/second
+betan = b*exp(c*v(t,i)) : 1/second
+
+a : 1/volt/second (constant, shared)
+b : 1/second (constant, shared)
+c : 1/volt (constant, shared)
+d : 1/volt (constant, shared)
+g : siemens (constant, shared)
+vn : volt (constant, shared)
+''')`
+
+
+selection
+noise filtering
+initialization
