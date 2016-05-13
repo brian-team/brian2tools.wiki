@@ -50,6 +50,8 @@ It would be nice to be able to use a relative criterion, for example `((I-Imeasu
 
 The simplest way would be to use algorithms that are not based on gradients.
 Preliminary work shows that Scipy's `differential_evolution` gives ok results.
+Another possibility is the [DEAP](https://github.com/deap/deap) package.
+
 However, Scipy uses a sequential algorithm, and this is costly. We would need to edit the code
 to allow vectorized simulation of the population, and perhaps even multi-core simulation.
 
