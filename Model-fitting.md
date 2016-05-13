@@ -25,14 +25,16 @@ Here is an example of a model:
     vn : volt (constant, shared)
     ''')
 
-Here EK is an external, fixed variable. The input command is `v(t,i)`.
+Here EK is an external, fixed variable. The input command is `v(t,i)` and would correspond to a
+`TimedArray`. Another `TimedArray` would store the measured current.
 
 ## Initialization
 
 An important issue is initialization. There are two ways to deal with this:
 
 1. Initial values are fixed (e.g. to 0). The fitting criterion applies only after a certain duration.
-2. Initial values are calculated before running the model.
+2. Initial values are calculated before running the model, as the steady-state value for a given value of the input.
+For example in the case.
 
 ## Pre-processing
 
