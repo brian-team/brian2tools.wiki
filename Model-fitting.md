@@ -22,12 +22,12 @@ Here is an example of a model:
     alphan = a*(v-vn)/(exp(d*(v-vn))-1) : 1/second
     betan = b*exp(c*v) : 1/second
 
-    a : 1/volt/second (constant, shared)
-    b : 1/second (constant, shared)
-    c : 1/volt (constant, shared)
-    d : 1/volt (constant, shared)
-    g : siemens (constant, shared)
-    vn : volt (constant, shared)
+    a : 1/volt/second (constant)
+    b : 1/second (constant)
+    c : 1/volt (constant)
+    d : 1/volt (constant)
+    g : siemens (constant)
+    vn : volt (constant)
     ''')
 
 Here EK is an external, fixed variable. The input command is `v`.
