@@ -1,5 +1,9 @@
 There was a [model fitting toolbox in Brian 1](http://brian.readthedocs.io/en/1.4.3/modelfitting.html) but it has not been ported. It used vectorized and parallelized simulation on GPU and multiple CPUs, using [Playdoh](https://github.com/rossant/playdoh). It was mainly for fitting models to spike trains and used non-gradient optimization algorithms (e.g. CMAES). It might be possible to port it to Brian 2. But it would be nice in any case to have a simple toolbox to optimize models to continuous traces. A typical use case is to fit channel models (Hodgkin-Huxley or Markov models) to voltage-clamp recordings. Or to optimize a entire neuron model to current-clamp recordings.
 
+## Current status
+
+In the `modelfitting` branch, there is a basic implementation of a model fitting function, using a vectorized version of Scipy's differential evolution algorithm. It does not deal with initialization of state variables and only does least-square fitting.
+
 ## Typical use scenarios
 
 A typical dataset is a set of voltage-clamp recordings of pharmacologically isolated currents, for example Na currents. The command (input) is typically a sequence of voltage steps, and the recordings are currents. Sometimes the command can be an action potential waveform. Typically we have a parametric model of the current that we want to fit to the data. Everyone uses least-square fitting, either on the current or on the conductance. But we might well want to use other criteria, and in particular we might want to put more weight on some part of the data than on others. For example if we are interested in spike initiation, then we might want to put more weight on low-voltage data. So generally we have:
