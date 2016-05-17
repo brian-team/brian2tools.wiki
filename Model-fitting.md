@@ -87,7 +87,8 @@ The syntax is inspired from Brian 1 model fitting toolbox. A first proposition:
     betan = b*exp(c*v) : 1/second''')
 
     params = fit_traces(model, input_var = 'I', output_var = 'v',
-                       measured_traces, v = input_traces, g = [1*nS,10*nS], alpha_n = [1*Hz,10*Hz],...)
+                        input = input_traces, output = output_traces,
+                        g = [1*nS,10*nS], alpha_n = [1*Hz,10*Hz],...)
 
 ## Existing tools
 
