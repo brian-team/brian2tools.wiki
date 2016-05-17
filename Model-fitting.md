@@ -86,7 +86,8 @@ The syntax is inspired from Brian 1 model fitting toolbox. A first proposition:
     alphan = a*(v-vn)/(exp(d*(v-vn))-1) : 1/second
     betan = b*exp(c*v) : 1/second''')
 
-    params = fit_traces(model, I = measured_traces, v = input_traces, g = [1*nS,10*nS], alpha_n = [1*Hz,10*Hz],...)
+    params = fit_traces(model, input_var = 'I', output_var = 'v',
+                       measured_traces, v = input_traces, g = [1*nS,10*nS], alpha_n = [1*Hz,10*Hz],...)
 
 ## Existing tools
 
