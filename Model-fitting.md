@@ -76,6 +76,18 @@ although not trivial. Then we can directly plug into Scipy's optimization algori
 * Ideally we would want to use the standalone mode, but a major limitation currently is that it is not trivial (possible?) to run a model several times with different parameter values. This needs to be solved.
 * Criterion calculation could be done with an equation `dE/dt = criterion` but unfortunately this forbids the use of exponential Euler integration. For bad reason, because it is still linear in E. A trick is to add `- epsilon*E`, but this is not very clean. It is a general issue that this type of equation should be considered linear by Brian.
 
+## Syntax
+
+The syntax is inspired from Brian 1 model fitting toolbox. A first proposition:
+
+    model = Equations('''
+    I = -g*n**8*(EK-v) : amp
+    dn/dt = alphan*(1-n) - betan*n : 1
+    alphan = a*(v-vn)/(exp(d*(v-vn))-1) : 1/second
+    betan = b*exp(c*v) : 1/second''')
+
+    params = fit_traces(model, I = measured_traces, v = input_traces, g = [1*nS,10*nS], alpha n = [1*Hz,10*Hz],...)
+
 ## Existing tools
 
 [Neuron](https://www.neuron.yale.edu/neuron/) has a model fitting tool. There are a few other programs that optimize models to traces; some of them interface with Neuron. Here are a few:
