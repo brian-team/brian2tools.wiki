@@ -2,7 +2,7 @@ There was a [model fitting toolbox in Brian 1](http://brian.readthedocs.io/en/1.
 
 ## Current status
 
-In the `modelfitting` branch, there is a basic implementation of a model fitting function, using a vectorized version of Scipy's differential evolution algorithm. It does not deal with initialization of state variables and only does least-square fitting.
+In the `modelfitting` branch, there is a basic implementation of a model fitting function, using a vectorized version of Scipy's differential evolution algorithm. It only does least-square fitting. To deal with initialization of state variables, argument `t_start` can be provided: error is only counted after that time.
 
 ## Typical use scenarios
 
