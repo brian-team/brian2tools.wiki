@@ -86,8 +86,14 @@ The syntax is inspired from Brian 1 model fitting toolbox. A first proposition:
     model = Equations('''
     I = -g*n**8*(EK-v) : amp
     dn/dt = alphan*(1-n) - betan*n : 1
-    alphan = a*(v-vn)/(exp(d*(v-vn))-1) : 1/second
-    betan = b*exp(c*v) : 1/second''')
+    alphan = a*(v-vn)/(exp(c*(v-vn))-1) : 1/second
+    betan = b*exp(c*v) : 1/second
+
+    a : 1/volt/second
+    b : 1/second
+    c : 1/volt
+    vn : volt
+    g : siemens''')
 
     params = fit_traces(model, input_var = 'I', output_var = 'v',
                         input = input_traces, output = output_traces,
