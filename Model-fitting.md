@@ -6,6 +6,8 @@ In the `modelfitting` branch, there is a basic implementation of a model fitting
 
 ## Typical use scenarios
 
+### Trace fitting
+
 A typical dataset is a set of voltage-clamp recordings of pharmacologically isolated currents, for example Na currents. The command (input) is typically a sequence of voltage steps, and the recordings are currents. Sometimes the command can be an action potential waveform. Typically we have a parametric model of the current that we want to fit to the data. Everyone uses least-square fitting, either on the current or on the conductance. But we might well want to use other criteria, and in particular we might want to put more weight on some part of the data than on others. For example if we are interested in spike initiation, then we might want to put more weight on low-voltage data. So generally we have:
 
 * A set of voltage and corresponding current traces.
