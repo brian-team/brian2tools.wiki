@@ -34,6 +34,19 @@ Here is an example of a model:
 
 Here EK is an external, fixed variable. The input command is `v`.
 
+### Model optimization
+
+We want to optimize the parameters of a model with respect to an intrinsic parameter. For example, we might want to look for a model that minimizes energy consumption, under some constraints. Constraints could be inserted as part of the optimization criterion. In this case, there could be no input. But typically the optimization criterion could be complex.
+
+What is needed for this kind of cases is a set of convenience functions to run the same model and criterion calculation over many parameter sets, using vectorization and/or parallelization, that is, a `map` function for models (or a network), which should include operations and monitors.
+
+### Optimization and fitting of multicompartmental models
+
+It would be useful to be able to run optimizations for multicompartmental models too. In this case, probably parallel runs rather than vectorization would be used.
+
+### Spike train prediction
+
+This is the typical use case for the model fitting toolbox in Brian 1.
 ## Initialization
 
 An important issue is initialization. There are two ways to deal with this:
